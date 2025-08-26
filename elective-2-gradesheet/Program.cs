@@ -12,8 +12,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 
+
 builder.Services.AddScoped<IGradeService, GradeService>();
-builder.Services.AddScoped<ICsvParsingService, CsvParsingService>(); 
+builder.Services.AddScoped<ICsvParsingService, CsvParsingService>();
 
 
 var app = builder.Build();
@@ -36,5 +37,7 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+
 
 app.Run();
